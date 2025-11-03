@@ -1,0 +1,14 @@
+[project]
+name = "rb-llm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "langchain>=0.2.14",
+  "langchain-community>=0.2.11",
+  "faiss-cpu>=1.7.4",
+  "pypdf>=3.17.0",
+  "langchain-ollama",
+  "langchain-text-splitters>=0.2.0",
+]

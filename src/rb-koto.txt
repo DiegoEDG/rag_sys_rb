@@ -1,0 +1,170 @@
+Players & game length
+2–4 players. Recommended age 6+. ~15 minutes.
+
+Goal
+Your rampage brings you glory in the form of Victory Points. To win, be the first Monster to gain 20 Victory Points. Or eliminate your enemies — the last Monster standing wins.
+
+Contents & game elements
+
+Monster boards: show Monster name and dials for Victory Points and Life Points.
+
+6 dice (each die: faces 1, 2, 3, Energy, Heal, Smash/Claw).
+
+Cardboard Monster figures. Place your Monster on the Tokyo board when you take Tokyo.
+
+Energy cubes: currency gained from Energy die faces; used to buy Power cards or activate effects. Keep in front of you until spent.
+
+Power cards (50): each has a name, an Energy cost, a type (Keep / Discard) and an effect. Keep cards are kept face-up in front of you until end of game (unless told otherwise). Discard cards are resolved immediately then discarded.
+
+Setup
+
+Each player chooses a Monster and takes its figure and Monster board. Set Life Points to 10 and Victory Points to 0.
+
+Place the Tokyo board in the center of the table. No Monster starts the game in Tokyo.
+
+Deal the first three Power cards face-up next to the Tokyo board; form the rest into a deck and place next to it.
+
+Put the dice in the center.
+
+Form a pool with all Energy cubes.
+
+Selecting the first player
+Each player rolls all 6 dice. Whoever has the most Smash/Claw results goes first. In case of a tie, roll again until a single winner. Play proceeds clockwise.
+
+Turn overview (steps)
+
+Roll Dice
+
+Resolve Dice
+
+Enter Tokyo
+
+Buy Power Cards
+
+End of Turn
+
+Roll Dice
+
+On your turn you may roll the dice up to three times. You may stop earlier if you wish.
+
+First roll: roll all 6 dice. For the second roll you may set aside any dice you like and re-roll the others. For the third roll you may re-roll any dice (including ones you set aside) as you choose.
+
+After you finish your rolls (or stop), proceed to Resolve Dice.
+
+Resolve Dice
+
+Resolve your dice in any order, but you must resolve all dice. Symbols determine your actions:
+
+Numbers (1 / 2 / 3)
+
+If you roll three-of-a-kind of any number (three 1s, three 2s, or three 3s), gain Victory Points equal to that number (i.e., three 1s = 1 VP, three 2s = 2 VP, three 3s = 3 VP).
+
+Each additional matching number beyond the three gives +1 VP each.
+
+Energy
+
+Gain 1 Energy cube from the pool for each Energy face rolled. Place them in your reserve in front of you. Keep them until spent.
+
+Heal
+
+If you are outside Tokyo, gain 1 Life point for each Heal face rolled.
+
+If you are in Tokyo, Heal faces do not restore Life (you can still gain Life via Power cards).
+
+Life cannot exceed 10 (Power cards may override this only if they explicitly say so).
+
+Smash / Claw (attack)
+
+Monsters that are not in the same place as you lose 1 Life for each Claw rolled.
+• If you are in Tokyo and roll Claw(s), you wound all Monsters outside Tokyo.
+• If you are outside Tokyo and roll Claw(s), you wound the Monster who is in Tokyo. That Monster then chooses:
+– Yield Tokyo (vacate Tokyo; the attacking Monster may enter); OR
+– Remain in Tokyo (nothing changes).
+
+A Monster can only Yield Tokyo when losing Life from Claws rolled by another Monster (losing Life from Power cards does NOT allow Yield).
+
+If a Monster loses their last Life, they are eliminated immediately. Their Keep cards and Energy cubes are discarded.
+
+Notes about damage and Tokyo
+
+Since no Monster starts in Tokyo, the first player does not cause Monsters to lose Life with Claw rolls until someone is in Tokyo.
+
+Life lost from Power card effects is different from Life lost from Claw dice; only Life lost from Claw dice can force a Yield.
+
+Example — Die roll and resolution (from the rulebook)
+Gigarex's turn: it rolls dice, sets aside some results, re-rolls others across up to three rolls. After final roll it has:
+
+three-of-a-kind of 2s plus a fourth 2 face → gains 2 Victory Points (for the three 2s) plus 1 extra VP for the fourth 2 face (total 3 VP from the 2s).
+
+one Energy face → gains 1 Energy cube.
+
+one Heal face → gains 1 Life (if outside Tokyo).
+
+one Claw face → wounds Mechamster (if Mechamster is in Tokyo), or wounds all Monsters outside Tokyo if Gigarex were in Tokyo.
+
+Enter Tokyo
+
+If no Monster is in Tokyo after resolving dice, your Monster takes control of Tokyo. Place your figure on the Tokyo board.
+
+When you take control of Tokyo, all other Monsters lose 1 Life. (This is the effect of entering only as a result of the Enter Tokyo step; keep in mind rules about Yield.)
+
+You can only Yield Tokyo after losing Life from Claw dice rolled by another Monster.
+
+The first player must enter Tokyo during this step if Tokyo is empty.
+
+Being in Tokyo — advantages and disadvantages (summary)
+
+Entering Tokyo: gain 1 Victory Point immediately when you enter Tokyo.
+
+Starting your turn in Tokyo: gain 2 Victory Points at the start of your turn if you begin your turn there.
+
+Monsters in Tokyo cannot heal from Heal dice faces (but may gain Life from Power cards).
+
+Attack targeting depends on location: Claws rolled by a Monster in Tokyo wound all Monsters outside Tokyo; Claws rolled by Monsters outside wound the Monster in Tokyo.
+
+Optional rule for a 2-player game (control of Tokyo variant)
+If playing 2 players, use this variant (all other rules unchanged):
+
+Instead of gaining 1 VP when you enter Tokyo, you gain 1 VP.
+
+Instead of gaining 2 VP if you begin your turn in Tokyo, you gain 1 VP.
+(— the rulebook presents this variant to reduce the advantage of staying in Tokyo for two-player games.)
+
+Buy Power Cards
+
+After Enter Tokyo, you may buy one or more of the three face-up Power cards. To buy a card, spend Energy cubes equal to its cost and take the card. Replace bought cards immediately from the top of the deck (new cards are immediately available).
+
+You may spend 2 Energy to sweep all three face-up cards to the discard pile and reveal three new cards. As long as you have Energy, you may continue to buy or sweep.
+
+Power cards come in two types: Keep (keep face-up in front of you until end of game unless told otherwise) and Discard (resolve immediately then discard).
+
+Power cards do not let Monsters exceed 10 Life unless a Keep card explicitly says otherwise.
+
+Example — buying/sweeping (from the rulebook)
+Iron Back has 10 Energy and dislikes the three available cards. It spends 2 Energy to sweep them to the discard pile and reveal three new cards. It still has 8 Energy, sees a card costing 3, buys it, replaces it with a new card, and keeps the remaining Energy for later.
+
+Special end-of-turn and simultaneous effects
+
+Certain Power card effects activate at the end of your turn; resolve those as indicated.
+
+If you reach 20 Victory Points and are reduced to 0 Life in the same turn because of a Power card, you are eliminated — you must survive your turn to win. If all Monsters are eliminated simultaneously, everyone loses.
+
+End of Turn
+
+Resolve any end-of-turn Power card effects.
+
+Pass the dice to the player on your left.
+
+End of game
+
+The game ends at the end of a turn when a Monster reaches 20 Victory Points or if only one Monster remains.
+
+The Monster who reaches 20 Victory Points (and survives the turn) or is the last survivor is crowned King of Tokyo.
+
+Glossary (definitions from the rulebook)
+
+Roll: the act of throwing the dice. Before a Roll, a player can set aside one or more previously rolled dice and may re-roll one or more of those dice on later Rolls.
+
+Yield: a Monster may Yield Tokyo only after being wounded by Claw dice rolled by another Monster.
+
+Wound: a Monster wounds another Monster when it makes them lose one or more Life with Claw faces during the Resolve Dice step.
