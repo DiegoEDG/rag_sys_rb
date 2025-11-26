@@ -2,9 +2,9 @@ import argparse
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_ollama import OllamaEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 
 from text_cleaning import (
@@ -22,9 +22,7 @@ from text_cleaning import (
 
 def _extract_pdf_pages(pdf_path: Path) -> List[str]:
     if not pdf_path.exists():
-        raise FileNotFoundError(
-            f"Error: file not found. Expected at {pdf_path}."
-        )
+        raise FileNotFoundError(f"Error: file not found. Expected at {pdf_path}.")
     reader = PdfReader(str(pdf_path))
     pages_text: List[str] = []
     for page in reader.pages:
@@ -123,7 +121,7 @@ def main() -> None:
         print("\n=== RAW TEXT ===\n")
         print(raw)
 
-    print('\n=== FINAL TEXT ===\n')
+    print("\n=== FINAL TEXT ===\n")
     print(text)
 
     if args.print_only:
