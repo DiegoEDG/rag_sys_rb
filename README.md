@@ -25,14 +25,14 @@ A production-ready system. This project focuses on clarity, experimentation, and
 
 ## What’s in this repository
 - **`src/ingest.py`**: Ingests a file you choose (PDF or plain text), optionally preprocesses it (regex-based cleanup), optionally cleans with a local LLM, then chunks, embeds with `OllamaEmbeddings('nomic-embed-text')`, and builds a FAISS index on disk (`src/faiss_store/`).
-- **`src/query.py`**: Loads the FAISS index, creates a retriever and a `RetrievalQA` chain, and answers a sample question using `OllamaLLM('mistral-nemo:12b')`.
+- **`src/query.py`**: Loads the FAISS index, creates a retriever and applies a cross-encoder reranker (local, English) to re-rank candidates before passing top results to a `RetrievalQA` chain with `OllamaLLM('mistral-nemo:12b')`.
+
 ---
 
 Optional processing is included if you don't have powerful hardware because small “mini” models can struggle with nuanced cleanup. For educational purposes, this project shows how to use regular expressions (regex) and a local LLM for data cleaning and normalization.
 
 In a real-world scenario, it’s common to use a stronger reasoning model for data cleaning to ensure higher text quality while maintaining control and privacy over your data.
 
-For this showcase project, using small or mini models isn’t particularly valuable due to their limited language understanding. A stronger reasoning-oriented model is far more effective for tasks that require deeper comprehension and structured cleanup.
 
 The file `rb-koto.txt` serves as an example of the improved data quality and text processing achieved using such reasoning models.
 
@@ -46,6 +46,7 @@ The file `rb-koto.txt` serves as an example of the improved data quality and tex
   - `langchain-text-splitters`
   - `pypdf`
   - `faiss-cpu`
+  - `sentence-transformers`  ← for local cross-encoder reranking
 
 ### Install
 ```bash
@@ -56,7 +57,7 @@ python -V
 
 # install deps
 pip install -U pip
-pip install langchain langchain_community langchain-ollama langchain-text-splitters pypdf faiss-cpu
+pip install langchain langchain_community langchain-ollama langchain-text-splitters pypdf faiss-cpu sentence-transformers
 ```
 
 #### Notes on dependency installation
@@ -137,8 +138,33 @@ python src/ingest.py --input src/rb-koto.pdf --type pdf --print-only
 ```bash
 python src/query.py
 ```
-- Loads `src/faiss_store/`, builds a retriever, and queries with `mistral-nemo:12b`.
-- The sample question is in Spanish; edit `question` in `src/query.py` to your needs.
+- Loads `src/faiss_store/`, builds a retriever, applies a cross-encoder reranker, and queries with `mistral-nemo:12b`.
+- Edit `question` in `src/query.py` to your needs.
+
+### Reranking (local, optional but recommended)
+- This project uses a local cross-encoder reranker to improve retrieval quality before answering.
+- Implementation: `ContextualCompressionRetriever` + `CrossEncoderReranker` with `HuggingFaceCrossEncoder`.
+- Default model: `cross-encoder/ms-marco-MiniLM-L-6-v2` (English).
+
+How it works (high level):
+- **Retrieve k candidates** from FAISS (default `k=20`).
+- **Rerank** them with the cross-encoder and keep **top_n** (default `top_n=5`).
+- Feed those to the LLM for final answer generation.
+
+Tune it in `src/query.py`:
+- **Pre-rerank pool**: `search_kwargs={"k": 20}`
+- **Post-rerank count**: `CrossEncoderReranker(..., top_n=5)`
+- **Model choice**: change `cross-encoder/ms-marco-MiniLM-L-6-v2` to your preferred cross-encoder. For multilingual Spanish support try `BAAI/bge-reranker-v2-m3`.
+
+  Notes:
+  - First run will download the cross-encoder model; expect a short delay.
+  - No changes to ingestion are required; reranking only affects query-time retrieval.
+
+#### Trade-offs
+- **Latency vs. quality**: reranking improves answer grounding but adds per-query compute. Keep `k` modest (15–50) and `top_n` small (3–7) to balance speed and quality.
+- **Compute/memory**: cross-encoders run on CPU by default; a GPU speeds things up. Expect higher RAM usage than plain vector search.
+- **Cold start**: first run downloads model weights; subsequent runs use cache.
+- **Model fit**: use an English model (`ms-marco-MiniLM-L-6-v2`) for English content; switch to a multilingual reranker (e.g., `BAAI/bge-reranker-v2-m3`) for mixed languages.
 
 ---
 

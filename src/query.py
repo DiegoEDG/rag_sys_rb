@@ -1,6 +1,9 @@
 from pathlib import Path
 
 from langchain.chains import RetrievalQA
+from langchain.retrievers import ContextualCompressionRetriever
+from langchain.retrievers.document_compressors import CrossEncoderReranker
+from langchain_community.cross_encoders import HuggingFaceCrossEncoder
 from langchain_community.vectorstores import FAISS
 from langchain_ollama import OllamaEmbeddings, OllamaLLM
 
@@ -22,7 +25,17 @@ def main() -> None:
     print("✅ FAISS store loaded!")
 
     # --- Create retriever
-    retriever = vectorstore.as_retriever()
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 20})
+
+    # --- Add cross-encoder reranking (English)
+    cross_encoder = HuggingFaceCrossEncoder(
+        model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"
+    )
+    compressor = CrossEncoderReranker(model=cross_encoder, top_n=5)
+    reranking_retriever = ContextualCompressionRetriever(
+        base_retriever=retriever,
+        base_compressor=compressor,
+    )
 
     # --- Initialize LLM
     # llm = OllamaLLM(model='llama2:13b')
@@ -31,10 +44,10 @@ def main() -> None:
     print("🧠 Model ---> ", llm.model)
 
     # --- Create QA chain
-    chain = RetrievalQA.from_chain_type(llm=llm, retriever=retriever)
+    chain = RetrievalQA.from_chain_type(llm=llm, retriever=reranking_retriever)
 
     # --- Ask a question
-    question = "¿Qué efectos tiene tokyo?, contesta en español."
+    question = "¿What are the effects of being in tokyo?"
     print("🤔 Question:", question)
     response = chain.invoke({"query": question})
 
